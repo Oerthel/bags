@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ØERTHEL — Leather bags for creators on the move</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+/* Angsana New (place angsana.ttf next to this file) */
+@font-face {
+  font-family: "AngsanaNew";
+  src: url("angsana.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --bg: #070608;
+  --bg-soft: #111016;
+  --accent: #f3e0c2;
+  --accent-soft: rgba(243, 224, 194, 0.16);
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --text-main: #f7f4f0;
+  --text-muted: rgba(247, 244, 240, 0.7);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "AngsanaNew", serif;
+  background: radial-gradient(circle at top, #15131c 0, #070608 55%);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(18px);
+  background: linear-gradient(to bottom, rgba(7,6,8,0.96), rgba(7,6,8,0.7), transparent);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  z-index: 10;
+}
+
+.logo {
+  letter-spacing: 0.35rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  font-size: 0.9rem;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+}
+
+nav a {
+  opacity: 0.8;
+}
+
+nav a:hover {
+  opacity: 1;
+}
+
+main {
+  padding-top: 90px;
+}
+
+section {
+  padding: 80px 40px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 2.1rem;
+  margin-bottom: 24px;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-soft);
+  background: rgba(7,6,8,0.7);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16rem;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-size: 3.1rem;
+  letter-spacing: 0.22rem;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 520px;
+}
+
+.hero-cta {
+  margin-top: 26px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #201b16;
+  border-color: var(--accent);
+}
+
+.btn-secondary {
+  border-color: var(--border-soft);
+  color: var(--text-main);
+  background: rgba(7,6,8,0.7);
+}
+
+.hero-card {
+  border-radius: 18px;
+  border: 1px solid var(--border-soft);
+  background: radial-gradient(circle at top, rgba(243,224,194,0.12), var(--bg-soft));
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-card-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.hero-card-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+.hero-card-input {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hero-card-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(7,6,8,0.8);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.hero-card-input input::placeholder {
+  color: rgba(247,244,240,0.6);
+}
+
+.hero-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* Product grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.product {
+  border-radius: 16px;
+  border: 1px solid var(--border-soft);
+  background: rgba(10,9,13,0.9);
+  padding: 18px 18px 16px;
+}
+
+/* --- PRODUCT IMAGE (DE ENIGE JUISTE VERSIE) --- */
+.product-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: #0a090d;
+  display: block;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 1;
+  filter: none;
+}
+
+.product-name {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.product-tagline {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.product-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Story / about */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.about-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.about-block {
+  border-radius: 16px;
+  border: 1px solid var(--border-soft);
+  background: rgba(10,9,13,0.9);
+  padding: 18px 18px 16px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.about-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* Materials */
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.material {
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  padding: 16px 16px 14px;
+  background: rgba(10,9,13,0.9);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.material-title {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+/* Footer */
+footer {
+  padding: 30px 40px 40px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: 40px;
+}
+
+.footer-right {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  header {
+    padding: 14px 18px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  section {
+    padding: 70px 18px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-title {
+    font-size: 2.4rem;
+    letter-spacing: 0.18rem;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+}.btn-primary:hover {
+  background-color: #000;      /* iets donkerder of lichter, afhankelijk van jouw kleur */
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #e5e5e5;   /* subtiele highlight */
+  color: #000;
+  cursor: pointer;
+  transition: 0.2s ease;
+}.product-image img {
+  transition: 0.3s ease;
+}.product-image img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.product-image:hover img {
+  transform: scale(1.02);
+  filter: brightness(1.12);
+}.oerthel-bg-logo {
+  position: fixed;
+  top: -4vw; /* iets omhoog zodat de Ø volledig zichtbaar is */
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-family: inherit; /* gebruikt jouw site-font */
+  font-size: 40vw; /* VEEL groter, Ø wordt nu volledig zichtbaar */
+  font-weight: 300;
+  letter-spacing: 0.12em;
+
+  /* Metallic gold shine */
+  background: linear-gradient(
+    135deg,
+    #fff7d1 0%,
+    #f7e7a1 15%,
+    #d4af37 35%,
+    #b8860b 55%,
+    #f7e7a1 75%,
+    #fff7d1 100%
+  );
+  -webkit-background-clip: text;
+  color: transparent;
+
+  /* Shine glow */
+  filter: drop-shadow(0 0 25px rgba(255, 215, 130, 0.35));
+
+  opacity: 0.32; /* duidelijker zichtbaar */
+  pointer-events: none;
+  user-select: none;
+
+  z-index: -9999; /* achter ALLES maar boven de achtergrond */
+}
+</style>
+</head>
+<body>
+<div class="oerthel-bg-logo"> ØERT</div>
+  <div class="page">
+    <header>
+      <div class="logo">ØERTHEL</div>
+      <nav>
+        <a href="#collection">Collection</a>
+        <a href="#story">Story</a>
+        <a href="#materials">Materials</a>
+        <a href="#early">Early access</a>
+      </nav>
+    </header>
+
+    <main>
+     <!-- HERO -->
+<section class="hero" id="top">
+  <div>
+    <div class="hero-tag">
+      <span>Leather bags</span>
+      <span>For creators on the move</span>
+    </div>
+    <h1 class="hero-title">Carry your practice</h1>
+    <p class="hero-sub">
+      ØERTHEL designs leather bags for artistic, creative people who carry their instruments,
+      sketches and tools everywhere. from studio to train, from performance to late‑night work.
+    </p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('collection').scrollIntoView({behavior: 'smooth'})">
+        Explore the first models
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('early').scrollIntoView({behavior: 'smooth'})">
+        Join early access
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-label">Early access</div>
+    <div class="hero-card-text">
+      The first ØERTHEL series will launch in a limited run. Leave your email to get early
+      access to pre‑orders, prototypes and studio events.
+    </div>
+    <form action="https://formspree.io/f/mkovbpoq" method="POST" class="hero-card-input">
+  <input 
+    type="email" 
+    name="email"
+    placeholder="Your best email"
+    required
+  >
+  <button type="submit" class="btn-primary">Submit</button>
+</form>
+    <div class="hero-note">
+      No spam, only a signal when something real is ready.
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="section-label">Collection</div>
+  <h2 class="section-title">Bags for instruments, notebooks and everything in between</h2>
+
+  <div class="products-grid">
+
+    <!-- HERO TOTE -->
+    <div class="product">
+      <div class="product-image">
+        <img src="ero-tote-blur-v2.jpg" alt="ØERTHEL Hero Tote blurred silhouette">
+      </div>
+      <div class="product-name">ØERTHEL Hero Tote</div>
+      <div class="product-tagline">For sketchbooks, laptop and loose papers.</div>
+      <div class="product-meta">
+        Spacious shoulder bag with reinforced laptop compartment, side pockets for pens and brushes,
+        and a soft lining that protects your work.
+      </div>
+    </div>
+
+    <!-- INSTRUMENT CASE -->
+    <div class="product">
+      <div class="product-image">
+        <img src="nstrument-case-blur-v2.jpg" alt="ØERTHEL Instrument Case blurred silhouette">
+      </div>
+      <div class="product-name">ØERTHEL Instrument Case</div>
+      <div class="product-tagline">For small instruments, interfaces and cables.</div>
+      <div class="product-meta">
+        Modular interior with removable dividers so you can build your own setup—from field recorder
+        to pedals and microphones.
+      </div>
+    </div>
+
+    <!-- STUDIO SLING -->
+    <div class="product">
+      <div class="product-image">
+        <img src="tudio-sling-blur-v2.jpg" alt="ØERTHEL Studio Sling blurred silhouette">
+      </div>
+      <div class="product-name">ØERTHEL Studio Sling</div>
+      <div class="product-tagline">For notebook, pencils and phone.</div>
+      <div class="product-meta">
+        Cross‑body bag for the moments between studio and street: small, but with just enough space
+        for your daily creative tools.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="section-label">Story</div>
+  <div class="about-layout">
+    <div>
+      <h2 class="section-title">Made for the route between studio, stage and night bus</h2>
+      <p class="about-text">
+        ØERTHEL was born from a simple question: where do you keep your work when you're always
+        on the move? Not just your laptop, but your sketchbook, pencils, camera, cables,
+        instruments; everything that makes up your practice.
+        <br><br>
+        Instead of generic bags, ØERTHEL creates carriers that feel like an extension of your
+        studio. Quiet forms, tactile materials, and layouts shaped around how creators actually work.
+      </p>
+    </div>
+    <div class="about-block">
+      <div class="about-label">For whom</div>
+      <div>
+        For illustrators with a bag full of markers. For musicians with a backpack full of cables.
+        For writers who never leave their notebook behind. For anyone whose bag is already a
+        mobile studio.
+        <br><br>
+        ØERTHEL finally gives that bag the attention it deserves.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section id="materials">
+  <div class="section-label">Materials</div>
+  <h2 class="section-title">Leather that grows more beautiful with every trip</h2>
+
+  <div class="materials-grid">
+    <div class="material">
+      <div class="material-title">Full‑grain leather</div>
+      <div>
+        High‑quality full‑grain leather that doesn’t hide signs of use but embraces them. Every
+        scratch, fold and shine tells a story of where you’ve been.
+      </div>
+    </div>
+    <div class="material">
+      <div class="material-title">Reinforced bases</div>
+      <div>
+        Bases that can handle concrete platforms, wet backstage floors or paint‑covered studios
+        without your contents suffering.
+      </div>
+    </div>
+    <div class="material">
+      <div class="material-title">Soft interior</div>
+      <div>
+        A lining that protects your instruments, sketches and equipment so you can pack everything
+        in one effortless motion.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EARLY ACCESS -->
+<section id="early">
+  <div class="section-label">Early access</div>
+  <h2 class="section-title">Join the first constellation</h2>
+  <p class="about-text" style="max-width: 640px; margin-bottom: 22px;">
+    The first ØERTHEL drop will be small, intentional and personal. Leave your email and tell us
+    a little about your practice. We’ll invite a select group of creators for pre‑orders, tests
+    and possibly even a bag tailored together with you.
+  </p>
+
+  <div class="hero-card" style="max-width: 520px;">
+    <div class="hero-card-label">Sign up</div>
+  <form action="https://formspree.io/f/mkovbpoq" method="POST" class="hero-card-input">
+  <input 
+    type="email" 
+    name="email"
+    placeholder="your email"
+    required
+  >
+  <button type="submit" class="btn-primary">Submit</button>
+</form>
+    <div class="hero-note">
+      Want to share more? Add a Google Form or custom form here later.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© <span id="year"></span> ØERTHEL — Leather bags for creators on the move</div>
+  <div class="footer-right">
+    <span>@oerthel.official</span>
+    <span>Early access build</span>
+  </div>
+</footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const forms = document.querySelectorAll("form");
+
+  forms.forEach(form => {
+    const button = form.querySelector("button");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const data = new FormData(form);
+
+      fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      }).then(response => {
+        if (response.ok) {
+          form.reset();
+
+          // knop animatie
+          const original = button.textContent;
+          button.textContent = "✓ Sent";
+          button.style.opacity = "0.8";
+
+          setTimeout(() => {
+            button.textContent = original;
+            button.style.opacity = "1";
+          }, 2000);
+        }
+      });
+    });
+  });
+</script>
